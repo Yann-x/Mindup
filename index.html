@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindup | Cabinet de Psychologie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1506126613408-eca07ce8dd26?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ===== Respiration ===== */
+        #breathing-circle{
+            transition: transform 4s ease-in-out;
+            transform-origin: center;
+        }
+        @media (prefers-reduced-motion: reduce){
+            #breathing-circle{ transition: none !important; }
+        }
+
+        /* ===== Symptomes / cartes ===== */
+        .symptom-card{ cursor:pointer; }
+
+        /* ===== FAQ chevron ===== */
+        .faq-btn i.rotate-180{ transform: rotate(180deg); }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+    <!-- Header -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="text-indigo-600">
+                        <i class="fas fa-brain text-3xl"></i>
+                    </div>
+                    <a href="#" class="ml-2 text-xl font-bold text-gray-800">Mind<span class="text-indigo-600">Up</span></a>
+                </div>
+                
+                <nav class="hidden lg:flex items-center space-x-5 text-sm">
+                    <a href="#accueil" class="text-indigo-600 font-medium">Accueil</a>
+                    <a href="#services" class="hover:text-indigo-600 transition">Services</a>
+                    <a href="#symptomes" class="hover:text-indigo-600 transition">Symptômes</a>
+                    <a href="#test-bienetre" class="hover:text-indigo-600 transition">Test</a>
+                    <a href="#respiration" class="hover:text-indigo-600 transition">Respiration</a>
+                    <a href="#apropos" class="hover:text-indigo-600 transition">À propos</a>
+                    <a href="#faq" class="hover:text-indigo-600 transition">FAQ</a>
+                    <a href="#contact" class="hover:text-indigo-600 transition">Contact</a>
+                </nav>
+                
+                <button class="lg:hidden focus:outline-none" id="menu-btn">
+                    <i class="fas fa-bars text-2xl text-gray-600"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div class="lg:hidden hidden mt-4 py-2" id="mobile-menu">
+                <a href="#accueil" class="block py-2 text-indigo-600 font-medium">Accueil</a>
+                <a href="#services" class="block py-2 hover:text-indigo-600 transition">Services</a>
+                <a href="#symptomes" class="block py-2 hover:text-indigo-600 transition">Symptômes</a>
+                <a href="#test-bienetre" class="block py-2 hover:text-indigo-600 transition">Test de bien-être</a>
+                <a href="#respiration" class="block py-2 hover:text-indigo-600 transition">Respiration</a>
+                <a href="#apropos" class="block py-2 hover:text-indigo-600 transition">À propos</a>
+                <a href="#faq" class="block py-2 hover:text-indigo-600 transition">FAQ</a>
+                <a href="#contact" class="block py-2 hover:text-indigo-600 transition">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class=" min-h-screen flex items-center pt-20 " style="background-image: url(./desperate-2293377_1920.jpg); background-size: cover; background-repeat: no-repeat; background-position: center;" id="accueil">
+        <div class="container mx-auto px-6 py-20 text-white">
+            <div class="max-w-2xl">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">Votre santé mentale notre priorité</h1>
+                <p class="text-lg md:text-xl mb-8">Envie de parler, mais personne pour vous écouter ?  Ou vous avez des personnes à qui parler, mais vous avez peur du regard des autres, ou que vos secrets soient exposés. Pas de panique, nous sommes là pour vous écouter sans vous jugez tout en gardant votre anonymat.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#contact" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg text-center font-medium transition duration-300">Prendre rendez-vous</a>
+                    <a href="#services" class="bg-white hover:bg-gray-100 text-indigo-600 px-8 py-3 rounded-lg text-center font-medium transition duration-300">Nos services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-20 bg-indigo-100" id="services">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Nos Services</h2>
+                <div class="w-20 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="max-w-2xl mx-auto mt-4 text-gray-600">Nous offrons une gamme complète de services psychologiques adaptés à vos besoins individuels.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <div class="text-indigo-600 mb-4">
+                        <i class="fas fa-heart text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Thérapie individuelle</h3>
+                    <p class="text-gray-600">Un espace sûr pour explorer vos pensées, émotions et comportements avec un professionnel bienveillant.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <div class="text-indigo-600 mb-4">
+                        <i class="fas fa-child text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Psychologie infantile</h3>
+                    <p class="text-gray-600">Aider les enfants à exprimer leurs émotions et à développer des stratégies d'adaptation saines.</p>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <div class="text-indigo-600 mb-4">
+                        <i class="fas fa-briefcase text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Coaching professionnel</h3>
+                    <p class="text-gray-600">Développez votre potentiel professionnel et gérez le stress au travail ou à l'école efficacement.</p>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <div class="text-indigo-600 mb-4">
+                        <i class="fas fa-moon text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Gestion du stress</h3>
+                    <p class="text-gray-600">Techniques et stratégies pour réduire l'anxiété et améliorer votre qualité de vie.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Symptomes Section -->
+    <section class="py-20 bg-white" id="symptomes">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Reconnaître les symptômes</h2>
+                <div class="w-20 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="max-w-2xl mx-auto mt-4 text-gray-600">Cliquez sur une carte pour en savoir plus. Ces informations sont données à titre indicatif et ne remplacent pas un avis médical.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+                <button type="button" class="symptom-card bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 rounded-lg p-6 text-center transition duration-300" data-symptom="depression">
+                    <div class="text-4xl mb-3">😔</div>
+                    <h3 class="font-bold text-gray-800 text-sm md:text-base">Dépression</h3>
+                </button>
+                <button type="button" class="symptom-card bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 rounded-lg p-6 text-center transition duration-300" data-symptom="anxiete">
+                    <div class="text-4xl mb-3">😰</div>
+                    <h3 class="font-bold text-gray-800 text-sm md:text-base">Anxiété</h3>
+                </button>
+                <button type="button" class="symptom-card bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 rounded-lg p-6 text-center transition duration-300" data-symptom="burnout">
+                    <div class="text-4xl mb-3">🔥</div>
+                    <h3 class="font-bold text-gray-800 text-sm md:text-base">Burn-out</h3>
+                </button>
+                <button type="button" class="symptom-card bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 rounded-lg p-6 text-center transition duration-300" data-symptom="sommeil">
+                    <div class="text-4xl mb-3">😴</div>
+                    <h3 class="font-bold text-gray-800 text-sm md:text-base">Troubles du sommeil</h3>
+                </button>
+                <button type="button" class="symptom-card bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 rounded-lg p-6 text-center transition duration-300" data-symptom="stress">
+                    <div class="text-4xl mb-3">💔</div>
+                    <h3 class="font-bold text-gray-800 text-sm md:text-base">Stress chronique</h3>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Symptom Detail Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-60 z-[70] hidden items-center justify-center px-4" id="symptom-modal">
+        <div class="bg-white rounded-lg shadow-xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-8 relative">
+            <button type="button" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700" id="symptom-modal-close">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="text-5xl mb-4" id="symptom-modal-emoji"></div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4" id="symptom-modal-title"></h3>
+            <p class="text-gray-600 mb-4" id="symptom-modal-desc"></p>
+            <h4 class="font-semibold text-gray-800 mb-2">Signes fréquents :</h4>
+            <ul class="list-disc list-inside text-gray-600 mb-6 space-y-1" id="symptom-modal-signs"></ul>
+            <p class="text-sm text-gray-500 mb-6">⚠️ Ces informations sont fournies à titre indicatif et ne constituent pas un diagnostic. Seul un professionnel de santé peut évaluer votre situation.</p>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a href="#test-bienetre" class="symptom-modal-link bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-center font-medium hover:bg-indigo-200 transition">Faire le test de bien-être</a>
+                <a href="#contact" class="symptom-modal-link bg-indigo-600 text-white px-4 py-2 rounded-lg text-center font-medium hover:bg-indigo-700 transition">Prendre rendez-vous</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test de bien-etre Section -->
+    <section class="py-20 bg-indigo-100" id="test-bienetre">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Test de bien-être</h2>
+                <div class="w-20 h-1 bg-indigo-600 mx-auto mb-4"></div>
+                <p class="text-gray-600">Répondez à ces 8 questions pour avoir un aperçu de votre niveau de stress actuel. Cela ne prend qu'une minute.</p>
+            </div>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 text-sm p-4 rounded mb-8">
+                <i class="fas fa-triangle-exclamation mr-2"></i>Ce test est un outil de sensibilisation à visée informative. Il ne constitue en aucun cas un diagnostic médical ou psychologique. Seul un professionnel de santé qualifié peut poser un diagnostic.
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-10">
+                <form id="quiz-form">
+                    <div class="quiz-question mb-8">
+                        <p class="font-semibold text-gray-800 mb-3">1. Comment vous sentez-vous aujourd'hui ?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center"><input type="radio" name="q1" value="0" class="mr-3 text-indigo-600" required> Très bien</label>
+                            <label class="flex items-center"><input type="radio" name="q1" value="1" class="mr-3 text-indigo-600"> Plutôt bien</label>
+                            <label class="flex items-center"><input type="radio" name="q1" value="2" class="mr-3 text-indigo-600"> Plutôt mal</label>
+                            <label class="flex items-center"><input type="radio" name="q1" value="3" class="mr-3 text-indigo-600"> Très mal</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question mb-8">
+                        <p class="font-semibold text-gray-800 mb-3">2. Dormez-vous correctement ?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center"><input type="radio" name="q2" value="0" class="mr-3 text-indigo-600" required> Toujours bien</label>
+                            <label class="flex items-center"><input type="radio" name="q2" value="1" class="mr-3 text-indigo-600"> Assez bien</label>
+                            <label class="flex items-center"><input type="radio" name="q2" value="2" class="mr-3 text-indigo-600"> Assez mal</label>
+                            <label class="flex items-center"><input type="radio" name="q2" value="3" class="mr-3 text-indigo-600"> Très mal</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question mb-8">
+                        <p class="font-semibold text-gray-800 mb-3">3. Ressentez-vous du stress au quotidien ?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center"><input type="radio" name="q3" value="0" class="mr-3 text-indigo-600" required> Jamais</label>
+                            <label class="flex items-center"><input type="radio" name="q3" value="1" class="mr-3 text-indigo-600"> Parfois</label>
+                            <label class="flex items-center"><input type="radio" name="q3" value="2" class="mr-3 text-indigo-600"> Souvent</label>
+                            <label class="flex items-center"><input type="radio" name="q3" value="3" class="mr-3 text-indigo-600"> En permanence</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question mb-8">
+                        <p class="font-semibold text-gray-800 mb-3">4. Avez-vous perdu l'intérêt pour des activités que vous aimiez ?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center"><input type="radio" name="q4" value="0" class="mr-3 text-indigo-600" required> Jamais</label>
+                            <label class="flex items-center"><input type="radio" name="q4" value="1" class="mr-3 text-indigo-600"> Parfois</label>
+                            <label class="flex items-center"><input type="radio" name="q4" value="2" class="mr-3 text-indigo-600"> Souvent</label>
+                            <label class="flex items-center"><input type="radio" name="q4" value="3" class="mr-3 text-indigo-600"> Presque toujours</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question mb-8">
+                        <p class="font-semibold text-gray-800 mb-3">5. Vous sentez-vous fatigué(e) même après une nuit de sommeil ?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center"><input type="radio" name="q5" value="0" class="mr-3 text-indigo-600" required> Jamais</label>
+                            <label class="flex items-center"><input type="radio" name="q5" value="1" class="mr-3 text-indigo-600"> Parfois</label>
+                            <label class="flex items-center"><input type="radio" name="q5" value="2" class="mr-3 text-indigo-600"> Souvent</label>
+                            <label class="flex items-center"><input type="radio" name="q5" value="3" class="mr-3 text-indigo-600"> Toujours</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question mb-8">
+                        <p class="font-semibold text-gray-800 mb-3">6. Avez-vous du mal à vous concentrer ?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center"><input type="radio" name="q6" value="0" class="mr-3 text-indigo-600" required> Jamais</label>
+                            <label class="flex items-center"><input type="radio" name="q6" value="1" class="mr-3 text-indigo-600"> Parfois</label>
+                            <label class="flex items-center"><input type="radio" name="q6" value="2" class="mr-3 text-indigo-600"> Souvent</label>
+                            <label class="flex items-center"><input type="radio" name="q6" value="3" class="mr-3 text-indigo-600"> Toujours</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question mb-8">
+                        <p class="font-semibold text-gray-800 mb-3">7. Vous arrive-t-il de vous sentir seul(e) ou isolé(e) ?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center"><input type="radio" name="q7" value="0" class="mr-3 text-indigo-600" required> Jamais</label>
+                            <label class="flex items-center"><input type="radio" name="q7" value="1" class="mr-3 text-indigo-600"> Parfois</label>
+                            <label class="flex items-center"><input type="radio" name="q7" value="2" class="mr-3 text-indigo-600"> Souvent</label>
+                            <label class="flex items-center"><input type="radio" name="q7" value="3" class="mr-3 text-indigo-600"> Toujours</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question mb-8">
+                        <p class="font-semibold text-gray-800 mb-3">8. Avez-vous l'impression d'avoir du mal à gérer vos émotions ?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center"><input type="radio" name="q8" value="0" class="mr-3 text-indigo-600" required> Jamais</label>
+                            <label class="flex items-center"><input type="radio" name="q8" value="1" class="mr-3 text-indigo-600"> Parfois</label>
+                            <label class="flex items-center"><input type="radio" name="q8" value="2" class="mr-3 text-indigo-600"> Souvent</label>
+                            <label class="flex items-center"><input type="radio" name="q8" value="3" class="mr-3 text-indigo-600"> Toujours</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-medium transition duration-300">Voir mon résultat</button>
+                </form>
+
+                <div class="hidden text-center" id="quiz-result">
+                    <div class="text-5xl mb-4" id="quiz-result-emoji"></div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2" id="quiz-result-title"></h3>
+                    <p class="text-gray-600 mb-6" id="quiz-result-text"></p>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 text-sm p-4 rounded text-left mb-6">
+                        <i class="fas fa-triangle-exclamation mr-2"></i>Ce résultat est indicatif et ne remplace pas l'avis d'un professionnel de santé. En cas de détresse importante, vous pouvez contacter le 143, numéro national gratuit d'assistance psychologique en Côte d'Ivoire, disponible 24h/24 et 7j/7, ou vous rendre au service d'urgence le plus proche.
+                    </div>
+                    <div class="flex flex-col sm:flex-row justify-center gap-3">
+                        <a href="#contact" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-medium transition duration-300 text-center">Prendre rendez-vous</a>
+                        <button type="button" id="quiz-restart" class="bg-white border border-indigo-600 text-indigo-600 px-6 py-3 rounded-lg font-medium hover:bg-indigo-50 transition duration-300">Refaire le test</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Respiration Section -->
+    <section class="py-20 bg-white" id="respiration">
+        <div class="container mx-auto px-6 text-center max-w-xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Exercice de respiration</h2>
+            <div class="w-20 h-1 bg-indigo-600 mx-auto mb-6"></div>
+            <p class="text-gray-600 mb-10">Prenez un instant pour vous recentrer. Suivez le cercle : il grandit quand vous inspirez, il rétrécit quand vous expirez.</p>
+
+            <div class="relative flex items-center justify-center mx-auto mb-10" style="height:260px">
+                <div id="breathing-circle" class="rounded-full bg-indigo-400 flex items-center justify-center text-white" style="width:120px;height:120px;transform:scale(1);">
+                    <div class="text-center">
+                        <div class="font-bold text-base md:text-lg" id="breathing-phase">Prêt ?</div>
+                        <div class="text-3xl font-bold" id="breathing-count">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="breathing-toggle" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg font-medium transition duration-300">Commencer</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-indigo-100"  id="apropos">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0">
+                    <img src="./MInd up logo.jpg" class="rounded-lg shadow-xl w-full max-w-lg mx-auto floating">
+                    <p class="mt-4 text-lg font-semibold text-center text-gray-700"> LA FORCE , C’EST D’OSER DEMANDER DE L’AIDE .
+</p>
+                </div>
+                <div class="lg:w-1/2 lg:pl-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">À propos de notre cabinet</h2>
+                    <div class="w-20 h-1 bg-indigo-600 mb-6"></div>
+                    <p class="text-gray-600 mb-6"> Mind Up est un projet qui place la santé mentale au cœur de ses
+ priorités. Son objectif est de mettre en lumière une réalité
+ universelle : chacun peut, à un moment de sa vie, traverser une
+ période de souffrance psychologique, qu’il s’agisse de dépression,
+ d’anxiété, de stress intense ou encore de traumatismes.</p>
+                    <p class="text-gray-600 mb-8"> Le projet se veut donc un soutien et un appui, un espace où toute
+ personne peut se libérer, trouver écoute et compréhension, sans
+ jugement. Mind Up agit comme un libérateur intérieur, un repère
+ qui rappelle que personne n’est seul face à ses épreuves et que
+ des solutions existent.</p>
+                <p class="text-gray-600 mb-8"> À travers des actions concrètes, des échanges anonymes et des
+ initiatives de sensibilisation, Mind Up ambitionne de briser les
+ tabous autour de la santé mentale et d’apporter une aide réelle à
+ ceux qui en ont besoin.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="text-indigo-600 mt-1 mr-3">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Équipe qualifiée</h4>
+                                <p class="text-gray-600">Nos coachs sont formés pour vous permettre de vous exprimer sans contrainte .</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-indigo-600 mt-1 mr-3">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Confidentialité absolue</h4>
+                                <p class="text-gray-600">Votre vie privée est protégée selon les normes éthiques les plus strictes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-indigo-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Règles de bases des consultations</h2>
+                <div class="w-20 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="max-w-2xl mx-auto mt-4 text-gray-600">Ce que nos clients doivent savoir avant de prendre un rendez-vous.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-gray-50 p-8 rounded-lg transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">Il est strictement interdit de revéler son identité au coach lors de la séance. L'anonymat est impérial pour le bon foctionnement du cabinet.</p>
+                    <div class="flex items-center">
+                        
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-gray-50 p-8 rounded-lg transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">Les consultations sont totalement gratuites. Cependant, dans le but de faciliter la consultation qui se fera par appel téléphonique, le client devra s'acquiter des frais d'appel 500francs cfa.</p>
+                    <div class="flex items-center">
+                        
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-gray-50 p-8 rounded-lg transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">Le respect envers le coach est impératif pour le bon fonctionnement de notre cabinet.</p>
+                    <div class="flex items-center">
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-gray-50 p-8 rounded-lg transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">Pour toute remarque ou plainte, veuillez envoyer un Mail sur le courriel se trouvant dans la partie "Contactez-nous" tout en bas de la page.</p>
+                    <div class="flex items-center">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white" id="faq">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Foire aux questions</h2>
+                <div class="w-20 h-1 bg-indigo-600 mx-auto"></div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="border border-gray-200 rounded-lg">
+                    <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-4 text-left font-medium text-gray-800" data-target="faq-1">
+                        <span>Comment se déroule une première séance ?</span>
+                        <i class="fas fa-chevron-down transition duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-600" id="faq-1">
+                        Lors du premier échange, votre coach prend le temps de vous écouter, de comprendre ce qui vous amène et de répondre à vos questions, dans le respect de votre rythme et de votre anonymat. Aucune pression : vous partagez ce que vous voulez, quand vous le voulez.
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-lg">
+                    <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-4 text-left font-medium text-gray-800" data-target="faq-2">
+                        <span>Est-ce confidentiel ?</span>
+                        <i class="fas fa-chevron-down transition duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-600" id="faq-2">
+                        Oui. La confidentialité et l'anonymat sont au cœur de notre démarche : il ne vous est jamais demandé de révéler votre identité au coach, et vos échanges restent strictement privés.
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-lg">
+                    <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-4 text-left font-medium text-gray-800" data-target="faq-3">
+                        <span>Combien coûte une consultation ?</span>
+                        <i class="fas fa-chevron-down transition duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-600" id="faq-3">
+                        Les consultations sont gratuites. Seuls les frais d'appel téléphonique (500 F CFA) restent à votre charge pour faciliter l'échange.
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-lg">
+                    <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-4 text-left font-medium text-gray-800" data-target="faq-4">
+                        <span>Puis-je consulter en ligne ?</span>
+                        <i class="fas fa-chevron-down transition duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-600" id="faq-4">
+                        Oui, les consultations se déroulent par appel téléphonique, ce qui vous permet d'échanger depuis l'endroit où vous vous sentez le plus à l'aise, en toute discrétion.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 bg-indigo-100" id="contact">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Contactez-nous</h2>
+                    <div class="w-20 h-1 bg-indigo-600 mb-6"></div>
+                    <p class="text-gray-600 mb-8">Prenez rendez-vous ou posez-nous vos questions. Notre équipe est là pour vous aider.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="text-indigo-600 mt-1 mr-4">
+                                <i class="fas fa-map-marker-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Adresse</h4>
+                                <p class="text-gray-600">Abidjan, CÔTE D’IVOIRE</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-indigo-600 mt-1 mr-4">
+                                <i class="fas fa-phone-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Téléphone</h4>
+                                <p class="text-gray-600">000000000</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-indigo-600 mt-1 mr-4">
+                                <i class="fas fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Email</h4>
+                                <p class="text-gray-600">mindup073@gmail.com </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-indigo-600 mt-1 mr-4">
+                                <i class="fas fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Horaires</h4>
+                                <p class="text-gray-600">Lundi-Vendredi: 9h-19h<br>Samedi: 9h-13h</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold text-gray-800 mb-4">Suivez-nous</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-indigo-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-indigo-700 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-indigo-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-indigo-700 transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-indigo-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-indigo-700 transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="bg-indigo-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-indigo-700 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-white p-8 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Prendre un rendez-vous</h3>
+                        <form id="contact-form">
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-700 font-medium mb-2">Nom complet</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="phone" class="block text-gray-700 font-medium mb-2">Téléphone</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="consult-date" class="block text-gray-700 font-medium mb-2">Jour de la consultation</label>
+                                <input type="date" id="consult-date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="consult-time" class="block text-gray-700 font-medium mb-2">Heure de consultation</label>
+                                <input type="time" id="consult-time" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-medium mb-2">Type de patient</label>
+                                <div class="flex space-x-4">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="patient_type" value="new" checked class="form-radio text-indigo-600" id="new-patient">
+                                        <span class="ml-2">Nouveau patient</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="patient_type" value="existing" class="form-radio text-indigo-600" id="existing-patient">
+                                        <span class="ml-2">Patient existant</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="service" class="block text-gray-700 font-medium mb-2">Service intéressé</label>
+                                <select id="service" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="">Sélectionnez un service</option>
+                                    <option value="individuelle">Thérapie individuelle</option>
+                                    <option value="enfant">Psychologie infantile</option>
+                                    <option value="coaching">Coaching professionnel</option>
+                                    <option value="stress">Gestion du stress</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4 hidden" id="doctor-field">
+                                <label for="doctor" class="block text-gray-700 font-medium mb-2">Nom de votre docteur</label>
+                                <input type="text" id="doctor" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-medium transition duration-300">Envoyer le message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!--psychologues-->
+    <section class="py-20 bg-indigo-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Bonnes adresses</h2>
+                <div class="w-20 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="max-w-2xl mx-auto mt-4 text-gray-600">Les adresses fiables si vous avez envie de pousser votre thérapie en parlant à un professionnel</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-gray-50 p-8 rounded-lg transition duration-300">
+                    <p class="text-indigo-600 italic text-center mb-6">Psychologue Clinicienne Laetitia Malkoun
+Psychologie clinique
+Rue du Dr Blanchard, Marcory, Abidjan  
+‪(+225) 07 09 06 23 08</p>
+                    <div class="flex items-center">
+                        
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-gray-50 p-8 rounded-lg transition duration-300">
+                    <div class="flex items-center mb-4">
+            
+                    </div>
+                    <p class="text-indigo-600 italic text-center mb-6">Smile Infinity
+Clinique avec service psychologie + d’autres services (dentaire, esthétique, etc.)
+Zone 4 C, Rue Paul Langevin, Marcory, Abidjan  
+‪(+225) 27 24 30 39 21</p>
+                    <div class="flex items-center">
+                        
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-gray-50 p-8 rounded-lg transition duration-300">
+                    
+                    <p class="text-indigo-600 italic text-center mb-6">KYN-CORPORATION
+Cabinet d’étude conseil & formation, accompagnement psychologique, coaching  
+Cocody CIT, Av. Mermoz, Abidjan  
+‪(+225) 07 03 84 38 43</p>
+                    <div class="flex items-center">
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-gray-50 p-8 rounded-lg transition duration-300">
+                    <div class="flex items-center mb-4">
+                    </div>
+                    <p class="text-indigo-600 italic text-center mb-6">PSYCHOLOGICAL WELLNESS CENTRE
+Cabinet de psychologie, bien-être mental
+Blvd Latrille Sicogi, Vil 33 Sideci, II plateaux, Cocody, Abidjan  
+‪(+225) 27 22 41 54 04</p>
+                    <div class="flex items-center">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to top -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-indigo-600 hover:bg-indigo-700 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition duration-300 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // FAQ accordion
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-target');
+                const content = document.getElementById(target);
+                const icon = btn.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                icon.classList.toggle('transform');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+        
+        // Back to top button
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Show/hide doctor field based on patient type
+        const newPatientRadio = document.getElementById('new-patient');
+        const existingPatientRadio = document.getElementById('existing-patient');
+        const doctorField = document.getElementById('doctor-field');
+
+        newPatientRadio.addEventListener('change', () => {
+            doctorField.classList.add('hidden');
+        });
+
+        existingPatientRadio.addEventListener('change', () => {
+            doctorField.classList.remove('hidden');
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contact-form');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            
+            // Here you would typically send the data to a server
+            console.log({name, email, phone, service});
+            
+            // Show success message
+            alert('Merci pour votre message ! Nous vous contacterons bientôt.');
+            
+            // Reset form
+            contactForm.reset();
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetEl = document.querySelector(this.getAttribute('href'));
+                if(!targetEl) return; // évite une erreur si l'ancre ne correspond à rien (ex: href="#")
+                e.preventDefault();
+                
+                targetEl.scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        /* ================================================================
+           SYMPTOMES — cartes + modale explicative
+           ================================================================ */
+        const SYMPTOM_INFO = {
+            depression: {
+                emoji: '😔',
+                title: 'Dépression',
+                desc: "La dépression se caractérise par une tristesse persistante et une perte d'intérêt pour les activités habituelles, qui dure généralement plus de deux semaines.",
+                signs: [
+                    "Tristesse ou sentiment de vide presque tous les jours",
+                    "Perte d'intérêt ou de plaisir pour des activités appréciées",
+                    "Fatigue ou perte d'énergie",
+                    "Troubles de l'appétit ou du sommeil",
+                    "Difficulté à se concentrer",
+                    "Sentiment de dévalorisation ou de culpabilité excessive"
+                ]
+            },
+            anxiete: {
+                emoji: '😰',
+                title: 'Anxiété',
+                desc: "L'anxiété se manifeste par une inquiétude excessive et difficile à contrôler, souvent accompagnée de symptômes physiques.",
+                signs: [
+                    "Inquiétude excessive et persistante",
+                    "Tension musculaire, palpitations",
+                    "Difficulté à se concentrer, esprit vide",
+                    "Irritabilité",
+                    "Troubles du sommeil",
+                    "Sensation d'être submergé(e) ou en danger"
+                ]
+            },
+            burnout: {
+                emoji: '🔥',
+                title: 'Burn-out',
+                desc: "Le burn-out (épuisement professionnel) résulte d'un stress chronique lié au travail ou aux études qui n'a pas été surmonté avec succès.",
+                signs: [
+                    "Épuisement physique et émotionnel intense",
+                    "Cynisme ou détachement vis-à-vis du travail",
+                    "Sentiment d'inefficacité et de perte d'accomplissement",
+                    "Perte de motivation",
+                    "Troubles du sommeil et de la concentration"
+                ]
+            },
+            sommeil: {
+                emoji: '😴',
+                title: 'Troubles du sommeil',
+                desc: "Les troubles du sommeil regroupent les difficultés à s'endormir, à rester endormi(e) ou à avoir un sommeil réparateur.",
+                signs: [
+                    "Difficulté à s'endormir ou réveils fréquents",
+                    "Sommeil non réparateur",
+                    "Fatigue et somnolence dans la journée",
+                    "Irritabilité liée au manque de sommeil",
+                    "Difficulté de concentration"
+                ]
+            },
+            stress: {
+                emoji: '💔',
+                title: 'Stress chronique',
+                desc: "Le stress chronique survient lorsque l'organisme reste en état d'alerte prolongé, sans période de récupération suffisante.",
+                signs: [
+                    "Tension permanente, maux de tête ou musculaires",
+                    "Irritabilité et sautes d'humeur",
+                    "Fatigue persistante",
+                    "Troubles digestifs",
+                    "Difficulté à se détendre"
+                ]
+            }
+        };
+
+        const symptomModal = document.getElementById('symptom-modal');
+        const symptomModalEmoji = document.getElementById('symptom-modal-emoji');
+        const symptomModalTitle = document.getElementById('symptom-modal-title');
+        const symptomModalDesc = document.getElementById('symptom-modal-desc');
+        const symptomModalSigns = document.getElementById('symptom-modal-signs');
+
+        function openSymptomModal(key){
+            const info = SYMPTOM_INFO[key];
+            if(!info) return;
+            symptomModalEmoji.textContent = info.emoji;
+            symptomModalTitle.textContent = info.title;
+            symptomModalDesc.textContent = info.desc;
+            symptomModalSigns.innerHTML = info.signs.map(s => '<li>'+s+'</li>').join('');
+            symptomModal.classList.remove('hidden');
+            symptomModal.classList.add('flex');
+        }
+        function closeSymptomModal(){
+            symptomModal.classList.add('hidden');
+            symptomModal.classList.remove('flex');
+        }
+
+        document.querySelectorAll('.symptom-card').forEach(card => {
+            card.addEventListener('click', () => openSymptomModal(card.dataset.symptom));
+        });
+        document.getElementById('symptom-modal-close').addEventListener('click', closeSymptomModal);
+        symptomModal.addEventListener('click', (e) => {
+            if(e.target === symptomModal) closeSymptomModal();
+        });
+        // Les liens "Faire le test" / "Prendre rendez-vous" dans la modale doivent aussi la fermer avant de scroller
+        document.querySelectorAll('.symptom-modal-link').forEach(link => {
+            link.addEventListener('click', closeSymptomModal);
+        });
+
+        /* ================================================================
+           TEST DE BIEN-ETRE — quiz noté sur 24, avec avertissement non-diagnostic
+           ================================================================ */
+        const quizForm = document.getElementById('quiz-form');
+        const quizResult = document.getElementById('quiz-result');
+        const quizRestartBtn = document.getElementById('quiz-restart');
+
+        const QUIZ_TIERS = [
+            { max: 6,  emoji: '🙂', title: 'Niveau de stress faible',       text: "Votre niveau de stress semble faible. Continuez à prendre soin de vous et à cultiver ce qui vous fait du bien." },
+            { max: 12, emoji: '😐', title: 'Niveau de stress modéré',       text: "Votre score indique un niveau de stress modéré. Il pourrait être utile d'en parler avec un professionnel." },
+            { max: 18, emoji: '😟', title: 'Niveau de stress élevé',        text: "Votre score indique un niveau de stress élevé. Nous vous encourageons à consulter un professionnel de santé rapidement." },
+            { max: 24, emoji: '😣', title: 'Niveau de stress très élevé',   text: "Votre score indique un niveau de stress très élevé. Il est important d'en parler à un professionnel dès que possible. Vous n'êtes pas seul(e), de l'aide existe." }
+        ];
+
+        function getQuizTier(score){
+            return QUIZ_TIERS.find(t => score <= t.max) || QUIZ_TIERS[QUIZ_TIERS.length - 1];
+        }
+
+        quizForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            let score = 0;
+            for(let i = 1; i <= 8; i++){
+                const checked = quizForm.querySelector('input[name="q'+i+'"]:checked');
+                if(!checked){
+                    alert('Merci de répondre à toutes les questions avant de voir votre résultat.');
+                    return;
+                }
+                score += parseInt(checked.value, 10);
+            }
+
+            const tier = getQuizTier(score);
+            document.getElementById('quiz-result-emoji').textContent = tier.emoji;
+            document.getElementById('quiz-result-title').textContent = tier.title;
+            document.getElementById('quiz-result-text').textContent = tier.text;
+
+            quizForm.classList.add('hidden');
+            quizResult.classList.remove('hidden');
+            quizResult.scrollIntoView({behavior:'smooth', block:'center'});
+        });
+
+        quizRestartBtn.addEventListener('click', () => {
+            quizForm.reset();
+            quizResult.classList.add('hidden');
+            quizForm.classList.remove('hidden');
+            quizForm.scrollIntoView({behavior:'smooth', block:'start'});
+        });
+
+        /* ================================================================
+           EXERCICE DE RESPIRATION — cercle qui grandit/rétrécit avec décompte
+           ================================================================ */
+        const PHASE_DURATION = 4; // secondes par phase (inspire / expire)
+        let breathingTimer = null;
+        let breathingRunning = false;
+        let breathingPhase = 'inspire';
+        let breathingCount = PHASE_DURATION;
+
+        const breathingCircle = document.getElementById('breathing-circle');
+        const breathingPhaseLabel = document.getElementById('breathing-phase');
+        const breathingCountLabel = document.getElementById('breathing-count');
+        const breathingToggleBtn = document.getElementById('breathing-toggle');
+
+        function setBreathingPhase(phase){
+            breathingPhase = phase;
+            breathingCount = PHASE_DURATION;
+            if(phase === 'inspire'){
+                breathingPhaseLabel.textContent = 'Inspirez';
+                breathingCircle.style.transform = 'scale(1.8)';
+            } else {
+                breathingPhaseLabel.textContent = 'Expirez';
+                breathingCircle.style.transform = 'scale(1)';
+            }
+            breathingCountLabel.textContent = breathingCount;
+        }
+
+        function startBreathing(){
+            setBreathingPhase('inspire');
+            breathingTimer = setInterval(() => {
+                breathingCount -= 1;
+                if(breathingCount <= 0){
+                    setBreathingPhase(breathingPhase === 'inspire' ? 'expire' : 'inspire');
+                } else {
+                    breathingCountLabel.textContent = breathingCount;
+                }
+            }, 1000);
+        }
+
+        function stopBreathing(){
+            clearInterval(breathingTimer);
+            breathingTimer = null;
+            breathingPhaseLabel.textContent = 'Prêt ?';
+            breathingCountLabel.textContent = '—';
+            breathingCircle.style.transform = 'scale(1)';
+        }
+
+        breathingToggleBtn.addEventListener('click', () => {
+            breathingRunning = !breathingRunning;
+            if(breathingRunning){
+                breathingToggleBtn.textContent = 'Arrêter';
+                startBreathing();
+            } else {
+                breathingToggleBtn.textContent = 'Commencer';
+                stopBreathing();
+            }
+        });
+    </script>
+</body>
+</html>
